@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>St-Valentin 💋</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #3a0025, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+  }
+
+  .card {
+    background: rgba(0, 0, 0, 0.65);
+    padding: 55px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255, 77, 109, 0.6);
+    z-index: 2;
+    backdrop-filter: blur(8px);
+  }
+
+  h1 {
+    font-size: 2.5em;
+    margin-bottom: 25px;
+  }
+
+  p {
+    font-size: 1.15em;
+    opacity: 0.9;
+    margin-bottom: 35px;
+    line-height: 1.6;
+  }
+
+  button {
+    font-size: 1.2em;
+    padding: 14px 36px;
+    margin: 10px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .yes {
+    background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+    color: white;
+    box-shadow: 0 0 25px rgba(255, 77, 109, 0.8);
+  }
+
+  .yes:hover {
+    transform: scale(1.1);
+  }
+
+  .no {
+    background: #555;
+    color: white;
+  }
+
+  .heart {
+    position: absolute;
+    color: #ff4d6d;
+    animation: float 6s linear infinite;
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(100vh) scale(0.5);
+      opacity: 0;
+    }
+    50% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(-10vh) scale(1.2);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<audio id="music">
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_2c8f1e6c2c.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>💋 Veux-tu être mon Valentin ? 💋</h1>
+  <p>
+    Une ambiance tamisée.<br>
+    Des regards qui s’attardent.<br>
+    Et cette envie de se rapprocher…
+  </p>
+  <button class="yes" onclick="accept()">Oui ❤️</button>
+  <button class="no" onmouseover="moveButton(this)">Non 🙈</button>
+</div>
+
+<script>
+  function accept() {
+    const music = document.getElementById("music");
+    music.volume = 0.6;
+    music.play();
+
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        text-align:center;
+        padding:40px;
+        background:radial-gradient(circle at top, #4b002f, #000);
+        color:white;
+      ">
+
+        <img 
+          src="https://media.giphy.com/media/1hqb8LwPS2xCNCpWH8/giphy.gif"
+          alt="Romantic gif"
+          style="
+            width:230px;
+            border-radius:22px;
+            margin-bottom:30px;
+            box-shadow:0 0 30px rgba(255,255,255,0.35);
+          "
+        >
+
+        <div style="font-size:2em; line-height:1.5;">
+          😏💘<br><br>
+          Alors viens…<br>
+          Laisse-toi guider.<br><br>
+          Je te promets<br>
+          une St-Valentin<br>
+          pleine de frissons 🔥
+        </div>
+      </div>`;
+  }
+
+  function moveButton(btn) {
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 80 + "%";
+    btn.style.top = Math.random() * 80 + "%";
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 22 + 14 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
